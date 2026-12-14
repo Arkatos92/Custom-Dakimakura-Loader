@@ -1,24 +1,88 @@
 # Custom Dakimakura Loader
 
-A C# / .NET 6 MelonLoader modification for Anime Shop Simulator (version 1.2.2 in the mod metadata).
+A C# / .NET 6 MelonLoader modification originally developed for Anime Shop Simulator (Unity IL2CPP).
+
+The modification loads user-supplied PNG textures at runtime, replaces existing in-game textures and automatically generates matching shop preview icons.
+
+This repository represents a source-code portfolio snapshot of version 1.2.2 and is no longer actively maintained.
 
 ## Features
-- Loads user-provided PNG textures from `UserData/CustomDakimakura`.
-- Matches texture names using case-insensitive lookup and prefix normalization.
-- Replaces textures at runtime and generates pillow preview icons using bilinear sampling, rotation, shading and shadows.
-- Uses periodic scanning and tracks processed texture IDs.
+
+- Automatic loading of custom PNG textures
+- Case-insensitive texture matching
+- Filename and prefix normalization
+- Runtime texture replacement
+- Automatic pillow preview generation
+- Pixel-based image processing
+- Bilinear texture sampling
+- Image rotation, shading and shadow generation
+- Periodic texture discovery
+- Processed texture ID tracking to avoid redundant operations
+
+## Technologies
+
+- C#
+- .NET 6
+- Unity Engine
+- MelonLoader
+- IL2CPP
+- LINQ
+- Object-oriented programming
 
 ## Build
-Requires a compatible game installation with MelonLoader, generated IL2CPP assemblies and the .NET 6 SDK. In PowerShell, from the repository root:
+
+### Requirements
+
+- .NET 6 SDK
+- Visual Studio 2022 or another compatible development environment
+- Compatible Anime Shop Simulator installation
+- MelonLoader with generated IL2CPP assemblies
+
+Third-party binaries and original game assets are not included.
+
+From the repository root in PowerShell:
 
 ```powershell
-$env:DAKIMAKURA_GAME_DIR = 'C:\path\to\Anime Shop Simulator'
-dotnet build CustomDakimakuraMod.sln
+$env:DAKIMAKURA_GAME_DIR = 'C:\Path\To\Anime Shop Simulator'
+dotnet build CustomDakimakuraMod.sln -c Release
 ```
 
-No game binaries or artwork are included. Compatibility with current game versions is not verified. The project configuration was adapted for portable paths; this portfolio version has not been compiled or tested in-game.
+## Runtime
+
+Place the compiled modification DLL inside the MelonLoader `Mods` directory.
+
+Custom PNG textures belong in:
+
+```text
+UserData/CustomDakimakura/
+```
+
+The modification matches user-provided filenames against in-game texture names and automatically replaces compatible textures during gameplay.
+
+Only use images and assets you have permission to use.
+
+## Technical Highlights
+
+The project demonstrates practical experience in runtime texture manipulation, file processing, collection management and pixel-based image processing.
+
+The preview generation algorithm uses bilinear sampling, rotation, shading and shadows to create matching shop icons from custom textures.
+
+Periodic scanning and processed texture tracking are used to reduce redundant operations.
+
+## Limitations
+
+Compatibility with newer game versions is not guaranteed.
+
+The project configuration has been adapted to support portable dependency paths. This portfolio version has not been compiled or tested in-game after these adjustments.
+
+## Project Status
+
+Development has been discontinued. This repository is maintained as a software development portfolio reference.
 
 ## License
-See LICENSE if supplied. Third-party dependencies retain their own terms.
 
-Portfolio documentation and build-path cleanup assisted by ChatGPT.
+This project is licensed under the MIT License.
+
+See the LICENSE file for details.
+
+Third-party dependencies remain subject to their respective licenses. This project is not affiliated with the original game developer.
